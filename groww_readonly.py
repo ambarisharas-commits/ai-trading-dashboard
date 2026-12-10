@@ -61,9 +61,4 @@ def get_option_expiries(client, underlying: str) -> list[str]:
         return response.get("expiries", [])
     return response
 
-    """Fetch available expiry dates. Requires a current Groww SDK exposing get_expiries."""
-    if underlying not in {"NIFTY", "BANKNIFTY"}:
-        raise ValueError("Underlying must be NIFTY or BANKNIFTY.")
-    if not hasattr(client, "get_expiries"):
-        raise RuntimeError("This installed Groww SDK does not expose get_expiries; update growwapi.")
-    return client.get_expiries(exchange=client.EXCHANGE_NSE, underlying=underlying)
+    

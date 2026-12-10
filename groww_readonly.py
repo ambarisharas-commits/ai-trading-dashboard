@@ -50,6 +50,17 @@ def get_option_chain(client, underlying: str, expiry_date: date | str) -> dict[s
 
 
 def get_option_expiries(client, underlying: str) -> list[str]:
+    """Fetch available expiry dates for NIFTY or BANKNIFTY."""
+    if underlying not in {"NIFTY", "BANKNIFTY"}:
+        raise ValueError("Underlying must be NIFTY or BANKNIFTY.")
+    response = client.get_expiries(
+        exchange=client.EXCHANGE_NSE,
+        underlying_symbol=underlying,
+    )
+    if isinstance(response, dict):
+        return response.get("expiries", [])
+    return response
+
     """Fetch available expiry dates. Requires a current Groww SDK exposing get_expiries."""
     if underlying not in {"NIFTY", "BANKNIFTY"}:
         raise ValueError("Underlying must be NIFTY or BANKNIFTY.")
